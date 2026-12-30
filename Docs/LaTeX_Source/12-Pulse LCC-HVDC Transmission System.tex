@@ -17,7 +17,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \rhead{12-Pulse LCC-HVDC System}
-\lhead{Abd El-Rhman Muhammad Saad 19017058}
+\lhead{Abd El-Rhman Muhammad Saad}
 \cfoot{\thepage}
 
 % Hyperlink Setup
@@ -50,20 +50,17 @@
     \vspace{2.0cm}
     \centering
     {\Huge\bfseries HVDC Transmission System \par}
-    \vspace{0.4cm}
+    \vspace{0.2cm}
     {\Large\bfseries 12-Pulse LCC-HVDC System: Control and Fault Analysis 	 \par}
     
     \vspace{1.0cm}
     % --- Extra Academic Details ---
     {\Large\itshape Prepared by:\par}
     \vspace{0.2cm}
-    {\Large \textbf{Abd El-Rhman Muhammad Saad Muhammad}\par}
-    {\large \textbf{ID:} 19017058\par}
+    {\Large \textbf{Abd El-Rhman Muhammad Saad}\par}
     
-    \vspace{1.2cm}
-    {\Large\itshape Submitted to:\par}
-    \vspace{0.2cm}
-    {\Large \textbf{Prof. Ahmed El-Serougi}\par}
+    \vspace{1.0cm}
+    {\normalsize \textit{Course Project — Electrical Engineering Department, Alexandria University}\par}
     
     \vspace{1.5cm}
     {\large \textbf{Simulink Model Link:}\par}
@@ -76,7 +73,7 @@
 \newpage
 
 \begin{abstract}
-	This report presents the modeling and simulation of a 1.56 GW, 200 kV 12-pulse Line-Commutated Converter (LCC) HVDC transmission system. The study evaluates the system's dynamic performance under normal operating conditions utilizing Constant Current (CC) and Constant Extinction Angle (CEA) control strategies. Furthermore, the system's resilience is tested under a severe 25\% AC voltage sag at the rectifier side, demonstrating a successful automated control handover mechanism to Constant Ignition Angle (CIA) and Inverter CC mode.
+	This report presents the modeling and simulation of a 1.56 GW, 200 kV 12-pulse Line-Commutated Converter (LCC) HVDC transmission system. The study evaluates the system's dynamic performance under normal operating conditions utilizing rectifier Constant Current (CC) control and open-loop fixed inverter firing angle ($\alpha = 140^{\circ}$, $\beta = 40^{\circ}$; $\gamma$ is not regulated). Furthermore, the system's behavior is examined under a severe 25\% AC voltage sag at the rectifier side, illustrating a control handover mechanism to Constant Ignition Angle (CIA) and Inverter CC mode in the supplied simulation.
 \end{abstract}
 
 \newpage
@@ -110,51 +107,59 @@ The system parameters utilized for the simulation are derived from the project r
 \section{Case A: Normal Operating Conditions}
 In this scenario, the HVDC transmission system operates under steady and balanced grid conditions, aiming to maintain a nominal target DC voltage of 200 kV. The coordination between the two converter stations uses a dual-terminal control strategy of the kind commonly used for LCC-HVDC links. The Rectifier station acts as the primary current regulator, employing a Constant Current (CC) control loop. It continuously adjusts its firing angle ($\alpha$) to minimize the error between the measured DC link current and the dynamic reference signal. 
 
-Conversely, the Inverter station operates under Constant Extinction Angle (CEA) control. It maintains the extinction angle ($\gamma$) at a safe predetermined value (typically $40^{\circ}$) to establish the DC voltage profile and provide a sufficient margin to prevent commutation failures. Furthermore, this case evaluates the system's dynamic tracking capability by applying sudden step changes to the current reference, observing the response of the PI controllers.
+Conversely, the Inverter station operates at a fixed inverter firing angle $\alpha = 140^{\circ}$ ($\beta = 40^{\circ}$), open-loop; $\gamma$ is not regulated (since $\gamma = \beta - \mu$, the $40^{\circ}$ setting is $\beta$, not $\gamma$). Furthermore, this case evaluates the system's dynamic tracking capability by applying sudden step changes to the current reference, observing the response of the PI controllers.
 
 \subsection{System Configuration (Case A)}
-Figure 1 illustrates the internal subsystems utilized during normal operation, detailing the original wiring and control logic before any grid faults are introduced. The configuration prominently features 12-pulse thyristor converters at both ends to significantly mitigate 5th and 7th AC harmonic distortions. The control circuits are equipped with Proportional-Integral (PI) controllers meticulously tuned to deliver a fast dynamic response with minimal overshoot.
+Figure 1 illustrates the internal subsystems utilized during normal operation, detailing the original wiring and control logic before any grid faults are introduced. The configuration utilizes 12-pulse thyristor converters at both ends, which theoretically cancel 5th and 7th AC harmonic components under ideal balanced conditions (no FFT/THD measurement was performed in this study). The control circuits are equipped with Proportional-Integral (PI) controllers ($K_p = 0.003$, $K_i = 0.05$) to regulate the DC current response.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.82\textwidth}
         \centering
         \includegraphics[width=\textwidth]{A_sys1.jpg}
         \caption{\textbf{Main System:} Overall architecture.}
     \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
+    
+    \vspace{0.3cm}
+    \begin{subfigure}{0.82\textwidth}
         \centering
         \includegraphics[width=\textwidth]{A_sys2.jpg}
         \caption{\textbf{Receiving Power Circuit:} Transformer and bridges.}
     \end{subfigure}
-    
-    \vspace{0.3cm}
-    \begin{subfigure}{0.48\textwidth}
+    \caption{Subsystem Configurations for Case A (Normal Operation — Part 1 of 2).}
+\end{figure}
+
+\begin{figure}[H]\ContinuedFloat
+    \centering
+    \makebox[\textwidth][c]{\begin{minipage}{1.20\textwidth}
+    \centering
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{A_sys3.jpg}
-        \caption{\textbf{Receiving Control Circuit:} Original CEA logic.}
+        \caption{\textbf{Receiving Control Circuit:} Open-loop fixed-angle logic ($\alpha = 140^{\circ}$, $\beta = 40^{\circ}$).}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{A_sys4.jpg}
         \caption{\textbf{Sending Control Circuit:} CC control logic.}
     \end{subfigure}
     
-    \vspace{0.3cm}
-    \begin{subfigure}{0.48\textwidth}
+    \vspace{0.8cm}
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{A_sys5.jpg}
         \caption{\textbf{Pulse Generator Unit:} Synchronization block.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{A_sys6.jpg}
         \caption{\textbf{Sending Power Circuit:} Rectification bridges.}
     \end{subfigure}
-    \caption{Subsystem Configurations for Case A (Normal Operation).}
+    \end{minipage}}
+    \vspace{0.3cm}
+    \caption{Subsystem Configurations for Case A (Normal Operation — Part 2 of 2).}
 \end{figure}
 
 \newpage
@@ -163,13 +168,13 @@ Figures 2 and 3 display the combined scopes of the system's dynamic response to 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{A_VI.jpg}
-    \caption{\textbf{VI Scope:} Displays the synchronization between voltages, currents, and firing angles as the system accurately tracks the step references under normal grid conditions.}
+    \includegraphics[width=0.85\textwidth, keepaspectratio]{A_VI.jpg}
+    \caption{\textbf{VI Scope:} Displays the synchronization between voltages, currents, and firing angles as the system tracks the step references in the supplied scope under normal grid conditions.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{A_Power.jpg}
+    \includegraphics[width=0.85\textwidth, keepaspectratio]{A_Power.jpg}
     \caption{\textbf{Powers Scope:} Illustrates the corresponding active power ($P$) transmission and reactive power ($Q$) consumption profiles at both ends.}
 \end{figure}
 
@@ -178,7 +183,7 @@ Figures 2 and 3 display the combined scopes of the system's dynamic response to 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_1.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_1.jpg}
     \caption{\textbf{Rectifier DC Voltage ($V_{rect}$)}}
 \end{figure}
 The sending-end DC voltage remains stable around the nominal 200 kV mark. The waveform clearly exhibits the characteristic 12-pulse ripples (12 peaks per AC cycle). The 12-pulse configuration gives less ripple than a 6-pulse bridge, which lowers the size requirement for the DC smoothing reactor.
@@ -186,58 +191,58 @@ The sending-end DC voltage remains stable around the nominal 200 kV mark. The wa
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_2.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_2.jpg}
     \caption{\textbf{Inverter DC Voltage ($V_{inv}$)}}
 \end{figure}
-The receiving-end DC voltage acts as a controlled back-EMF. Operating in the inversion region ($\alpha > 90^{\circ}$), it maintains a negative average voltage. The potential difference ($\Delta V$) between the rectifier and the inverter is the driving force that pushes the DC link current across the transmission line resistance.
+The receiving-end DC voltage acts as a controlled back-EMF. The inverter DC voltage is plotted as positive (about +160 kV in Fig. 5) under the model's measurement polarity. The potential difference ($\Delta V$) between the rectifier and the inverter is the driving force that pushes the DC link current across the transmission line resistance.
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_3.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_3.jpg}
     \caption{\textbf{DC Link Current ($I_{dc}$)}}
 \end{figure}
-The DC current follows the applied reference signal. Upon the application of step changes (e.g., at $t=2s$ and $t=4s$), the current transitions smoothly with a short settling time, no visible steady-state error, and small overshoot. This indicates that the rectifier's PI current controller is well tuned.
+This figure shows a steady-state zoom of the DC link current; for step-tracking dynamics at $t=2\text{ s}$ and $t=4\text{ s}$, see Figs.~2--3. No numeric settling time or overshoot percentage was measured.
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_4.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_4.jpg}
     \caption{\textbf{Rectifier Firing Angle ($\alpha_{rect}$)}}
 \end{figure}
-The rectifier firing angle dynamically modulates within the active rectification zone (typically $10^{\circ}$ to $30^{\circ}$ during steady state) to strictly regulate the DC current. When a lower current is demanded, the PI controller seamlessly increases the firing angle to lower the output voltage, thereby reducing the line current.
+The rectifier firing angle dynamically modulates within the active rectification zone (approximately $8^{\circ}$ and $19^{\circ}$ in the two steady-state current levels shown, visual scope readings) to regulate the DC current. When a lower current is demanded, the PI controller increases the firing angle to lower the output voltage, thereby reducing the line current.
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_5.jpg}
-    \caption{\textbf{Inverter Firing Angle ($\gamma_{inv}$)}}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_5.jpg}
+    \caption{\textbf{Inverter Firing Angle ($\alpha_{inv} = 140^{\circ}$, $\beta = 40^{\circ}$, open-loop)}}
 \end{figure}
-The inverter operates under Constant Extinction Angle (CEA) control, firmly maintaining $\gamma$ at $40^{\circ}$. This fixed margin ensures that the thyristors have sufficient time to regain their forward-blocking capability before the voltage polarity reverses, effectively protecting the inverter against catastrophic commutation failures.
+The inverter operates at a fixed firing angle $\alpha_{inv} = 140^{\circ}$ ($\beta = 40^{\circ}$), open-loop; $\gamma$ is not regulated (since $\gamma = \beta - \mu$, the $40^{\circ}$ setting is $\beta$, not $\gamma$). This fixed advance angle provides margin against commutation failure only to the extent that overlap $\mu$ remains small.
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_6.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_6.jpg}
     \caption{\textbf{Rectifier AC Grid Currents}}
 \end{figure}
-The three-phase AC currents drawn from the sending-end grid exhibit a balanced quasi-square waveform. The implementation of the $Y-Y$ and $Y-\Delta$ transformer arrangements inherently cancels out the 5th and 7th harmonics, resulting in a cleaner 12-step waveform that approximates a sinusoidal shape, reducing filtering requirements.
+The three-phase AC currents drawn from the sending-end grid exhibit a quasi-square waveform in the supplied scope. In the ideal 12-pulse $Y-Y$ and $Y-\Delta$ transformer arrangement, 5th and 7th harmonics are theoretically cancelled, yielding a 12-step waveform that reduces filtering requirements (no THD measurement was performed).
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_7.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_7.jpg}
     \caption{\textbf{Inverter AC Grid Currents}}
 \end{figure}
-Similar to the rectifier, the AC currents injected into the receiving grid are balanced and low in harmonic distortion. The amplitude of these currents is directly proportional to the active power being delivered to the receiving network.
+Similar to the rectifier, the AC currents injected into the receiving grid exhibit the 12-step waveform in the supplied scope (no numeric THD metric was reported). The amplitude of these currents scales with the active power being delivered to the receiving network.
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{A_8.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{A_8.jpg}
     \caption{\textbf{Active and Reactive Power ($P \& Q$)}}
 \end{figure}
-The active power ($P$) accurately tracks the step changes of the DC current, proving efficient energy transfer. Meanwhile, Line-Commutated Converters (LCCs) inevitably consume reactive power ($Q$). The reactive power demand is clearly visible and fluctuates directly with the firing angles; larger firing angles result in higher reactive power consumption from the AC grid.
+This figure shows a steady-state zoom of the active ($P$) and reactive ($Q$) power; for step-tracking dynamics at $t=2\text{ s}$ and $t=4\text{ s}$, see Figs.~2--3. Line-Commutated Converters (LCCs) inevitably consume reactive power ($Q$), and reactive power demand fluctuates with the firing angles.
 
 \newpage
 
@@ -254,59 +259,67 @@ Figure 12 details the system configuration after implementing the necessary modi
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.82\textwidth}
         \centering
         \includegraphics[width=\textwidth]{B_sys1.jpg}
-        \caption{\textbf{Main System:}}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{B_sys2.jpg}
-        \caption{\textbf{Receiving Power Circuit:}}
+        \caption{\textbf{Main System:} Case B overall architecture with 25\% rectifier AC sag.}
     \end{subfigure}
     
     \vspace{0.3cm}
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.82\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{B_sys2.jpg}
+        \caption{\textbf{Receiving Power Circuit:} Inverter bridges and AC grid interface.}
+    \end{subfigure}
+    \caption{Subsystem Configurations modified for Case B (Part 1 of 2).}
+\end{figure}
+
+\begin{figure}[H]\ContinuedFloat
+    \centering
+    \makebox[\textwidth][c]{\begin{minipage}{1.20\textwidth}
+    \centering
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{B_sys3.jpg}
         \caption{\textbf{Receiving Control Circuit:} Includes IDC measurement.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{B_sys4.jpg}
-        \caption{\textbf{Sending Control Circuit:}}
+        \caption{\textbf{Sending Control Circuit:} Rectifier CIA limiting ($\alpha_{\min}=3^{\circ}$).}
     \end{subfigure}
     
-    \vspace{0.3cm}
-    \begin{subfigure}{0.48\textwidth}
+    \vspace{0.8cm}
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{B_sys5.jpg}
-        \caption{\textbf{Pulse Generator Unit:}}
+        \caption{\textbf{Pulse Generator Unit:} 12-pulse equidistant firing synchronization.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{B_sys6.jpg}
         \caption{\textbf{Sending Power Circuit:} Emitting the IDC signal.}
     \end{subfigure}
-    \caption{Subsystem Configurations modified for Case B.}
+    \end{minipage}}
+    \vspace{0.3cm}
+    \caption{Subsystem Configurations modified for Case B (Part 2 of 2).}
 \end{figure}
 
 \newpage
 \subsection{Overall System Performance (Case B)}
-Figures 13 and 14 demonstrate the successful control handover during the 25\% voltage sag.
+Figures 13 and 14 demonstrate the control handover during the 25\% voltage sag in the supplied scope.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{B_VI.jpg}
-    \caption{\textbf{VI Scope:} Highlights the critical transition point where the inverter abandons CEA mode and successfully takes over the Constant Current (CC) regulation.}
+    \includegraphics[width=0.85\textwidth, keepaspectratio]{B_VI.jpg}
+    \caption{\textbf{VI Scope:} Highlights the transition point where the inverter leaves fixed-angle open-loop mode ($\alpha = 140^{\circ}$, $\beta = 40^{\circ}$) and takes over Constant Current (CC) regulation in the supplied scope.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{B_Power.jpg}
+    \includegraphics[width=0.85\textwidth, keepaspectratio]{B_Power.jpg}
     \caption{\textbf{Powers Scope:} Shows the resulting active and reactive power transfer limitations dictated by the severe voltage sag on the sending end.}
 \end{figure}
 
@@ -315,7 +328,7 @@ Figures 13 and 14 demonstrate the successful control handover during the 25\% vo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_1.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_1.jpg}
     \caption{\textbf{Rectifier DC Voltage ($V_{rect}$)}}
 \end{figure}
 A clear and sustained drop in the DC voltage (falling to approximately 150 kV) is observed. This is the direct physical consequence of the 25\% AC voltage sag applied to the sending-end source, fundamentally reducing the maximum achievable DC output capability of the rectifier bridge.
@@ -323,7 +336,7 @@ A clear and sustained drop in the DC voltage (falling to approximately 150 kV) i
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_2.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_2.jpg}
     \caption{\textbf{Inverter DC Voltage ($V_{inv}$)}}
 \end{figure}
 To maintain the flow of current against the collapsed rectifier voltage, the inverter dynamically reduces the magnitude of its opposing back-EMF. By adjusting its voltage downwards, the inverter guarantees that the forward potential difference ($\Delta V$) remains positive and sufficient to drive the margin-adjusted current.
@@ -331,15 +344,15 @@ To maintain the flow of current against the collapsed rectifier voltage, the inv
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_3.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_3.jpg}
     \caption{\textbf{DC Link Current ($I_{dc}$)}}
 \end{figure}
-Despite the severe fault, the DC current does not collapse. It smoothly transitions to track the new, lower reference points established by the 5\% current margin (e.g., adjusting from 7000 A down to 6650 A). This waveform shows that the inverter's CC controller has assumed command of the link.
+Despite the severe fault, the DC current does not collapse. It transitions to track the new, lower reference points established by the 5\% current margin (e.g., adjusting from 7000 A down to 6650 A). The supplied Case B scope is consistent with the inverter's CC controller assuming command of the link (no independent MATLAB/Simulink rerun was performed).
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_4.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_4.jpg}
     \caption{\textbf{Rectifier Firing Angle ($\alpha_{rect}$)}}
 \end{figure}
 The rectifier's PI controller integrates to its absolute minimum in a futile attempt to raise the voltage, causing the firing angle to saturate and flatline at $\alpha_{min} = 3^{\circ}$. The rectifier is now effectively operating as an uncontrolled diode bridge (Constant Ignition Angle - CIA mode) to squeeze out the maximum possible voltage.
@@ -347,15 +360,15 @@ The rectifier's PI controller integrates to its absolute minimum in a futile att
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_5.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_5.jpg}
     \caption{\textbf{Inverter Firing Angle ($\alpha_{inv}$)}}
 \end{figure}
-In stark contrast to Case A, the inverter firing angle is no longer fixed at a safe margin. The inverter abandons CEA mode and actively modulates $\alpha_{inv}$ to regulate the DC line current, proving the operational execution of the fallback CC control loop.
+In stark contrast to Case A, the inverter firing angle is no longer fixed open-loop at $\alpha = 140^{\circ}$ ($\beta = 40^{\circ}$). The inverter actively modulates $\alpha_{inv}$ to regulate the DC line current, indicating the operational execution of the fallback CC control loop in the supplied scope.
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_6.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_6.jpg}
     \caption{\textbf{Rectifier Grid Currents}}
 \end{figure}
 While the quasi-square shape of the currents remains intact, their overall magnitudes are visibly reduced. This reduction corresponds to the newly enforced 5\% margin drop in the DC link current caused by the control handover.
@@ -363,20 +376,20 @@ While the quasi-square shape of the currents remains intact, their overall magni
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_7.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_7.jpg}
     \caption{\textbf{Inverter Grid Currents}}
 \end{figure}
-The AC currents injected into the receiving grid accurately mirror the new current margins. The ability of the inverter to continue supplying stable, balanced, and low-harmonic AC currents during a severe sending-end fault shows that the link rides through this fault in the simulation.
+The AC currents injected into the receiving grid reflect the reduced current margins in the supplied scope. The ability of the inverter to continue supplying 12-step AC currents during a severe sending-end fault indicates that the link rides through this fault in the simulation (no THD measurement was performed).
 
 \vspace{0.5cm}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{B_8.jpg}
+    \includegraphics[width=0.78\textwidth, keepaspectratio]{B_8.jpg}
     \caption{\textbf{Active and Reactive Power ($P \& Q$)}}
 \end{figure}
 Due to the significant loss of DC voltage, the overall active power ($P$) transfer capacity is inherently reduced. Simultaneously, the reactive power ($Q$) demand shifts drastically due to the new extreme firing angles, highlighting the profound impact grid faults have on converter efficiency and MVAR requirements.
 
 \section{Conclusion}
-The comprehensive simulation of the 12-pulse HVDC transmission system shows its steady-state accuracy and its dynamic behavior. Under normal conditions, the primary CC/CEA control strategy ensures fast, accurate, and stable power transfer. Crucially, during the severe AC voltage sag, the system kept operating. The coordinated control handover—where the rectifier saturated into CIA mode and the inverter seamlessly adopted CC mode using a 5\% current margin—prevented the DC-link current from collapsing. The results show the importance of coordinated control logic in maintaining power continuity under AC voltage disturbances.
+The simulation of the 12-pulse HVDC transmission system illustrates its steady-state and dynamic behavior in the supplied scope outputs (no numeric settling time, overshoot, or THD metrics were computed). Under normal conditions, rectifier CC control paired with fixed open-loop inverter firing angle ($\alpha = 140^{\circ}$, $\beta = 40^{\circ}$; $\gamma$ not regulated) maintains power transfer across the current steps. During the severe AC voltage sag, the coordinated control handover—where the rectifier saturated into CIA mode ($\alpha_{\min}=3^{\circ}$) and the inverter adopted CC mode using a 5\% current margin (entered as a precomputed 6650~A reference)—prevented the DC-link current from collapsing and maintained power continuity under AC voltage disturbances.
 
 \end{document}
