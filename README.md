@@ -71,11 +71,11 @@ All electrical parameters (bus voltages, $R_\text{dc}$, $L_\text{dc}$, frequency
 
 Each 6-pulse Graetz thyristor bridge produces an average open-circuit DC voltage:
 
-$$V_{d0,6} = \frac{3\sqrt{2}}{\pi}\,V_\text{LL} \approx 1.35\,V_\text{LL}$$
+$$V_{d0,6} = \frac{3\sqrt{2}}{\pi}\ V_\text{LL} \approx 1.35\ V_\text{LL}$$
 
 The 12-pulse station cascades two such bridges (fed by Y-Y and Y-Δ transformer secondaries displaced by 30°), so the total controlled average voltage is:
 
-$$V_\text{dc}(\alpha) = 2\,V_{d0,6}\cos\alpha = \frac{6\sqrt{2}}{\pi}\,V_\text{LL}\cos\alpha$$
+$$V_\text{dc}(\alpha) = 2\ V_{d0,6}\cos\alpha = \frac{6\sqrt{2}}{\pi}\ V_\text{LL}\cos\alpha$$
 
 ### 2. DC Line Steady-State Voltage Balance
 
@@ -83,7 +83,7 @@ $$I_\text{dc} = \frac{V_\text{rect} - V_\text{inv}}{R_\text{dc}}$$
 
 At full rated capacity ($P = 1.56\text{ GW}$, $V_\text{rect} = 200\text{ kV}$, $I_\text{dc} = 7.8\text{ kA}$):
 
-$$\Delta V_\text{dc} = I_\text{dc}\cdot R_\text{dc} = 7.8\text{ kA}\times 5\,\Omega = 39.0\text{ kV}$$
+$$\Delta V_\text{dc} = I_\text{dc}\cdot R_\text{dc} = 7.8\text{ kA}\times 5\ \Omega = 39.0\text{ kV}$$
 
 $$V_\text{inv} = 200.0\text{ kV} - 39.0\text{ kV} = 161.0\text{ kV}$$
 
@@ -220,7 +220,7 @@ Applies a fixed inverter firing angle $\alpha = 140°$ ($\beta = 40°$), open-lo
 
 1. **Simulation only — no hardware measurements.** All results are from Simulink (Simscape Electrical — Specialized Power Systems). No physical prototype was built or tested.
 2. **Two-terminal DC link.** The model implements a +200 kV two-terminal DC link with a line and direct return; no ground node is modelled. A bipolar (±200 kV) configuration is not modeled.
-3. **Lumped DC line.** The transmission line is modeled as a lumped resistance ($R_\text{dc} = 5\,\Omega$, `Series RLC Branch1`) with two `0.3 H` DC smoothing reactors (`Series RLC Branch3/4`). Distributed-parameter line effects (travel time, shunt capacitance) are not represented.
+3. **Lumped DC line.** The transmission line is modeled as a lumped resistance ($R_\text{dc} = 5\ \Omega$, `Series RLC Branch1`) with two `0.3 H` DC smoothing reactors (`Series RLC Branch3/4`). Distributed-parameter line effects (travel time, shunt capacitance) are not represented.
 4. **Zero commutation overlap assumed.** The derivation baseline assumes $\mu = 0°$. Actual commutation overlap depends on transformer leakage reactance and load current, which will slightly reduce average DC voltage at full load.
 5. **No AC filters or THD measurement.** While the 12-pulse Y-Y/Y-Δ arrangement theoretically cancels 5th and 7th harmonics under ideal balanced conditions, higher-order harmonics (11th, 13th, etc.) remain, and no AC harmonic filter banks or FFT/THD measurements are included.
 6. **Qualitative waveform readings.** Exact numeric values for overshoot, settling time, and fault-state DC voltage (≈150 kV) are read qualitatively from scope captures. No `Simulation_Results_Report.txt` file or tabulated numeric outputs are present in this repository.
